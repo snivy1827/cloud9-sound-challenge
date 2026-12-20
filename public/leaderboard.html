@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a32">
+  <title>Live Top 10 · Cloud9 Sound Challenge</title>
+  <link rel="stylesheet" href="/css/leaderboard.css">
+  <script defer src="/js/booth-leaderboard.js"></script>
+  <script defer src="/js/booth-board.js"></script>
+</head>
+<body>
+  <main class="board-shell">
+    <header class="topline">
+      <a class="brand" href="/booth.html"><span aria-hidden="true">◈</span> CLOUD9 <strong>SOUND CHALLENGE</strong></a>
+      <a class="game-link" href="/booth.html">Back to the game</a>
+    </header>
+    <section class="leaderboard-card" aria-labelledby="page-title">
+      <p class="eyebrow">READ-ONLY · THIS CHALLENGE</p>
+      <h1 id="page-title">Live <span>Top 10</span></h1>
+      <p class="intro">Completed shuffled challenges · anonymous scores · read-only</p>
+      <div class="actions">
+        <button id="refresh-board" type="button" class="secondary">Refresh scores</button>
+        <button id="download-csv" type="button" class="primary" disabled>Download Top 10 CSV</button>
+      </div>
+      <p id="read-status" class="read-status" role="status" aria-live="polite">Reading saved scores…</p>
+      <p id="download-status" class="download-status" role="status" aria-live="polite"></p>
+      <ol id="leaderboard-list" class="score-list" aria-label="Current challenge top ten"></ol>
+      <details class="setup-help">
+        <summary>Setup help</summary>
+        <p>Open the board before playing and move it to a separate visible window. Switching the active game tab to the background can interrupt the challenge.</p>
+        <p>Live updates work between tabs or windows on the same computer and browser profile, using the same site address. This is not a LAN, remote-phone or cloud leaderboard.</p>
+        <p>CSV contains only Rank and Score. No names or run IDs are included, and nothing is uploaded. This read-only board does not change saved scores.</p>
+      </details>
+    </section>
+    <footer>Local audience view · Use the same browser profile and site address.</footer>
+  </main>
+</body>
+</html>

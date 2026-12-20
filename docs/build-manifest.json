@@ -1,0 +1,65 @@
+{
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "booth.html",
+      "sha256": "42f36a115e4094763fdb867709f8885d34fb2aed84c27162121ef6347a1bf22f"
+    },
+    {
+      "path": "leaderboard.html",
+      "sha256": "1c4a207e8b3b527837a607576c31eda9991fabd8942455b46afe6061ef539e7f"
+    },
+    {
+      "path": "css/booth.css",
+      "sha256": "721c00d960f65a1ef567c818b3fbf1e08085e2df203eccafc154ad739d5ba3f7"
+    },
+    {
+      "path": "css/leaderboard.css",
+      "sha256": "df4765b1a421defaff79d04bb6e6a7aacb10b48e1d75d438ba4dd7dac697ac15"
+    },
+    {
+      "path": "js/audio-engine.js",
+      "sha256": "316373f27ef503eb93546571c24cb91f012cbd62c482f88c19744c7d61d5f54e"
+    },
+    {
+      "path": "js/booth-round.js",
+      "sha256": "a9397b0f5ddd2da02888586d2beca25f66bbafbf9e892cb90d39b6ba92a05cfe"
+    },
+    {
+      "path": "js/booth-leaderboard.js",
+      "sha256": "4c434334ed70d8fd99a0f1ef6951ec0af362c96211054813e7dc691c498ecbda"
+    },
+    {
+      "path": "js/booth-board.js",
+      "sha256": "7146e6f86d03922ecfe7cf597b6254bd241391d03896cbc05d5d1c9aa0dbb06a"
+    },
+    {
+      "path": "js/booth-session.js",
+      "sha256": "569a63963f51a5b1937a82afaac85f576fa4f1d736450433ccccfcb17e38a53d"
+    },
+    {
+      "path": "js/booth-practice.js",
+      "sha256": "603c0c03c7fd4ec0bd1f5a1ea5714f91f7d01084ebe39623e8c1bb15239e140c"
+    },
+    {
+      "path": "js/booth-soundcheck.js",
+      "sha256": "9bd2ab62af688b607b29744218d4b8f76aaa430eee42e4e62c76588d0453f684"
+    },
+    {
+      "path": "js/booth-review.js",
+      "sha256": "f4dec56a1e5c3120f66f84e059bca8f5e1b351cefba07dbe9826c5b60373f55d"
+    },
+    {
+      "path": "js/booth.js",
+      "sha256": "5a4d08992543407ee3d043ad68b50edb0191e33e916f059e31100f1a2f9c1bca"
+    },
+    {
+      "path": "booth/questions.json",
+      "sha256": "e213c29698b0f3ef347473222a0ecc9d822d62684399b5e8d005ae831cb6b2e4"
+    },
+    {
+      "path": "index.html",
+      "sha256": "42f36a115e4094763fdb867709f8885d34fb2aed84c27162121ef6347a1bf22f"
+    }
+  ]
+}

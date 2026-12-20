@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a32">
+  <title>Cloud9 Sound Challenge</title>
+  <link rel="stylesheet" href="./css/booth.css">
+  <script defer src="./js/audio-engine.js"></script>
+  <script defer src="./js/booth-round.js"></script>
+  <script defer src="./js/booth-leaderboard.js"></script>
+  <script defer src="./js/booth-session.js"></script>
+  <script defer src="./js/booth-practice.js"></script>
+  <script defer src="./js/booth-soundcheck.js"></script>
+  <script defer src="./js/booth-review.js"></script>
+  <script defer src="./js/booth.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topline"><span class="brand-mark" aria-hidden="true">◈</span><span>CLOUD9 <strong>SOUND CHALLENGE</strong></span><span class="tag">LOCAL BOOTH</span></header>
+    <div class="layout">
+      <section class="game-card" aria-labelledby="page-title">
+        <div class="intro" id="intro">
+          <p class="eyebrow">LISTEN · MATCH · PLAY</p>
+          <h1 id="page-title">Find the <span>beat.</span></h1>
+          <p class="lead">Listen to a short rhythm and choose the matching pattern. A filled square is a sound; an empty square is a pause.</p>
+          <div class="rules"><span><b>6</b> rhythms</span><span><b>15s</b> each</span><span><b>100</b> points per match</span></div>
+          <p>Tap one of the four patterns or press <kbd>1</kbd>–<kbd>4</kbd>. You have one answer per rhythm. The challenge takes 90 seconds after it starts.</p>
+          <div class="entry-actions">
+            <button class="primary" id="start" type="button">Enable sound &amp; start 90-second challenge <span aria-hidden="true">→</span></button>
+            <button class="secondary" id="practice-open" type="button">Practice <span>Not ranked</span></button>
+          </div>
+          <p class="notice" id="start-message" role="status">Turn up your volume. Sound starts only after you choose an action.</p>
+        </div>
+        <section id="practice" class="practice" aria-labelledby="practice-title" hidden>
+          <p class="eyebrow">PRACTICE · NOT RANKED</p>
+          <h2 id="practice-title">Try one rhythm.</h2>
+          <p class="lead">A filled square <strong>■</strong> is a sound; an empty square <strong>□</strong> is a pause. Equal spaces mean evenly spaced beats.</p>
+          <button class="primary" id="practice-enable" type="button">Enable sound &amp; begin practice <span aria-hidden="true">→</span></button>
+          <section id="practice-activity" class="practice-activity" aria-label="Practice rhythm" hidden>
+            <div class="prompt"><span>Which pattern did you hear?</span><button class="replay" type="button" id="practice-replay">▶ Replay rhythm</button></div>
+            <div id="practice-choices" class="choices" aria-label="Practice patterns"></div>
+            <p id="practice-feedback" class="practice-feedback" role="status">Listen, then choose one pattern.</p>
+          </section>
+          <p class="notice" id="practice-message" role="status">Sound starts only after you press Enable sound.</p>
+          <div class="practice-actions">
+            <button class="primary" id="practice-to-challenge" type="button">Start 90-second challenge <span aria-hidden="true">→</span></button>
+            <button class="secondary" id="practice-back" type="button">Back to start</button>
+          </div>
+        </section>
+        <div id="play" hidden>
+          <div class="game-heading"><div><p class="eyebrow">MATCH THE SOUND</p><h2 id="question">Rhythm 1 / 6</h2></div><div class="clock"><span>TIME LEFT</span><strong id="time">90</strong><small> SEC</small></div></div>
+          <div class="progress" role="progressbar" aria-label="Challenge progress" aria-valuemin="0" aria-valuemax="90" aria-valuenow="0" id="progress"><span id="progress-fill"></span></div>
+          <div class="prompt"><span>Which pattern did you hear?</span><button class="replay" type="button" id="replay-sound">▶ Replay sound</button></div>
+          <div id="choices" class="choices" aria-label="Rhythm patterns"></div>
+          <div class="game-footer"><p id="feedback" role="status">Listen, then choose one pattern.</p><div>SCORE <strong id="score">0</strong><span> / 600</span></div></div>
+          <button class="end-attempt" id="end-attempt" type="button">End attempt</button>
+        </div>
+        <div id="result" class="result" hidden>
+          <p class="eyebrow" id="result-eyebrow">CHALLENGE COMPLETE</p>
+          <h2 id="result-title">Nice listening!</h2>
+          <p id="result-description">Your score</p>
+          <p class="final-score" id="final-score">0 <span>/ 600</span></p>
+          <div class="handoff-actions">
+            <button class="primary" type="button" id="restart">Play again <span aria-hidden="true">→</span></button>
+            <button class="secondary" type="button" id="next-player">Next player</button>
+          </div>
+          <section class="round-review" id="round-review" aria-label="Completed round review" hidden>
+            <details id="review-details">
+              <summary>Review this round</summary>
+              <div class="review-controls">
+                <button class="secondary" type="button" id="review-stop">Stop review sound</button>
+                <p id="review-status" role="status" aria-live="polite">Review sound: ready.</p>
+              </div>
+              <ol class="review-rows" id="review-rows"></ol>
+            </details>
+          </section>
+        </div>
+        <section id="soundcheck" class="soundcheck" aria-labelledby="soundcheck-title" hidden>
+          <details id="soundcheck-details">
+            <summary id="soundcheck-title">Sound check · not ranked</summary>
+            <p>Check your device volume and output, then listen for four short pulses. This is not ranked.</p>
+            <div class="soundcheck-actions">
+              <button class="secondary" type="button" id="soundcheck-play">Play test sound</button>
+              <button class="secondary" type="button" id="soundcheck-stop">Stop test sound</button>
+            </div>
+          </details>
+          <p id="soundcheck-status" role="status">Sound check: ready.</p>
+        </section>
+      </section>
+      <aside class="board" aria-labelledby="board-title">
+        <p class="eyebrow">THIS DEVICE ONLY</p><h2 id="board-title">Shuffled challenge · Top 10</h2>
+        <p>Completed shuffled 90-second challenges, no names needed.</p>
+        <div id="live-board-entry" hidden>
+          <a class="live-board-link" href="./leaderboard.html" target="_blank" rel="noopener">Open live leaderboard <span aria-hidden="true">↗</span></a>
+          <p>Open before playing and move the board to a separate visible window. Hiding the active game tab can interrupt the challenge.</p>
+        </div>
+        <ol id="leaderboard"></ol>
+        <p id="storage-status" class="storage-status" role="status"></p>
+        <details class="previous-board">
+          <summary>Previous prototype scores</summary>
+          <p>Earlier fixed-order prototype results. Kept separate; they are not ranked with this challenge.</p>
+          <ol id="previous-leaderboard"></ol>
+        </details>
+        <div class="board-note"><span aria-hidden="true">✦</span> A small sound challenge for curious ears.</div>
+      </aside>
+    </div>
+    <footer>Built for a shared moment. No account needed. Scores stay in this browser.</footer>
+  </main>
+</body>
+</html>

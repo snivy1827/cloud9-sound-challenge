@@ -1,0 +1,22 @@
+{
+  "name": "cloud9-sound-challenge",
+  "version": "0.1.0",
+  "description": "An original browser rhythm challenge for short event-booth play. Built with Junie CLI.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "node tools/booth-preview.cjs",
+    "booth": "node tools/booth-preview.cjs",
+    "build": "node tools/build-public.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "test:booth": "node --test tests/booth-session.test.cjs tests/booth-round.test.cjs tests/booth-practice.test.cjs tests/booth-leaderboard.test.cjs tests/booth-soundcheck.test.cjs tests/booth-review.test.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/snivy1827/cloud9-sound-challenge.git"
+  },
+  "homepage": "https://snivy1827.github.io/cloud9-sound-challenge/"
+}
