@@ -6,7 +6,17 @@ The public edition adds project-subpath HTTP and publication-boundary checks in 
 
 Prior independent browser acceptance completed natural 90-second rounds and checked practice, manual interruptions, CSV readback, handoff, review accuracy and desktop/narrow-screen DOM bounds. These are development acceptance records, not measurements of attendee performance or learning improvement.
 
-Public deployment acceptance must verify the published files against the generated build and run the real game without authentication. Deployment-specific results are recorded after publication.
+## Public release acceptance — 20 December 2026
+
+- `npm test`: **65 passed, 0 failed, 0 skipped** (63 gameplay regressions and 2 publication checks).
+- The exact 15 gameplay assets and the build manifest were fetched from the public GitHub Pages URL without authentication. All 16 responses returned HTTP 200 and matched the local build; script, style, HTML and JSON MIME types were correct. The public repository and MIT license were independently readable without authentication.
+- The real public game ran in the Codex in-app browser without a sign-in screen. Optional practice supported an incorrect answer, retry and a correct answer. Audio used the real browser engine path, although audible output was not independently heard.
+- A normal, unaccelerated six-slot challenge completed in an observed 90,158ms from the start action. Fixed QA choices were 1, 2, unanswered, 4, 1, unanswered; the resulting 0/600 was a test input outcome, not a participant performance claim. All six chosen-pattern review rows matched the recorded choices, and both unanswered slots were distinct.
+- Explicit review playback/stop, completed handoff, another manually interrupted attempt and reload persistence worked. The audience tab automatically changed from empty to the single completed QA score without reloading. This record exists only in the validation browser's local storage; other visitors have separate boards.
+- Review cleared on handoff and reload. The interrupted attempt added no score. Both pages reported no console errors or warnings, and the game returned to a silent ready state.
+- The public game reported client/scroll widths of 1265/1265px, with no horizontal overflow. Previous development acceptance tested 390px layouts; this public release does not claim a new physical-phone test.
+
+Publication initially exposed a newline-normalization mismatch between three local HTML digests and Git's stored bytes. The build now emits LF text and includes a regression assertion; all 15 generated asset digests also match their Git blobs. No gameplay rule changed for this correction.
 
 ## Remaining practical limits
 
