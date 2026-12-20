@@ -3,11 +3,11 @@
   "files": [
     {
       "path": "booth.html",
-      "sha256": "42f36a115e4094763fdb867709f8885d34fb2aed84c27162121ef6347a1bf22f"
+      "sha256": "b052fe25b6863dca43d98c295f98eacd18e0f75e5b9f8b8d33bff71f5e181f36"
     },
     {
       "path": "leaderboard.html",
-      "sha256": "1c4a207e8b3b527837a607576c31eda9991fabd8942455b46afe6061ef539e7f"
+      "sha256": "a34ef70302e84016ecb96df1abc1f275d9f1f2943b2b15c4993fb13e9fb1f01f"
     },
     {
       "path": "css/booth.css",
@@ -59,7 +59,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "42f36a115e4094763fdb867709f8885d34fb2aed84c27162121ef6347a1bf22f"
+      "sha256": "b052fe25b6863dca43d98c295f98eacd18e0f75e5b9f8b8d33bff71f5e181f36"
     }
   ]
 }

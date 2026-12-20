@@ -25,7 +25,7 @@ function buildPublic() {
   if (unexpected.length) throw new Error(`Unexpected files in publication directory: ${unexpected.join(', ')}`);
   const records = [];
   for (const file of FILES) {
-    let content = fs.readFileSync(path.join(root, 'public', file));
+    let content = Buffer.from(fs.readFileSync(path.join(root, 'public', file), 'utf8').replace(/\r\n/g, '\n'));
     if (file.endsWith('.html')) {
       content = Buffer.from(content.toString('utf8').replace(/\b(src|href)="\/(?!\/)/g, '$1="./'));
     }

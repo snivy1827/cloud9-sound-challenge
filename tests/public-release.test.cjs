@@ -47,6 +47,7 @@ test('published files are explicit, reproducible, and contain no private workspa
   assert.match(fs.readFileSync(path.join(root, 'LICENSE'), 'utf8'), /^MIT License/);
   for (const record of first.files) {
     const content = fs.readFileSync(path.join(root, 'docs', record.path));
+    assert.equal(content.includes(Buffer.from('\r\n')), false, 'publication hashes must survive Git newline normalization');
     assert.equal(createHash('sha256').update(content).digest('hex'), record.sha256);
     assert.doesNotMatch(content.toString('utf8'), /[A-Z0-9._%+-]+@(gmail|outlook|hotmail)\.com|[A-Z]:\\Users\\/i);
   }
